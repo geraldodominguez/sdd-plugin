@@ -4,6 +4,17 @@ Versionamento [SemVer](https://semver.org/lang/pt-BR/). Mudanças nos formatos
 rastreáveis (linha de tarefa, marca de teste, IDs, fases, chaves de
 configuração) sempre sobem a versão maior.
 
+## 2.2.3 - 2026-11-29
+
+Só documentação: nenhum comportamento do plugin mudou, e nenhum formato
+rastreável. A versão sobe mesmo assim, pela regra que ela própria registra.
+
+### Documentação
+
+- **Toda alteração do plugin vira versão com tag ([ADR 0018](.agents/adr/0018-toda-alteracao-vira-versao-com-tag.md)):** quem instalou só recebe uma mudança quando o `version` do `plugin.json` sobe, e os pipelines dos projetos clonam o plugin pela tag. Uma correção em `main` sem versão não chegava a ninguém, e o job ShellCheck ficou vermelho em `main` da 2.1.0 até a 2.2.2 sem um número que marcasse o conserto. A regra, o passo a passo e a exigência de escrever o porquê no changelog e na mensagem da tag anotada estão no `CONTRIBUINDO.md` e no `CLAUDE.md`.
+- **`AGENTS.md` na raiz:** os agentes que não leem `CLAUDE.md` (Codex, Gemini) não tinham por onde chegar às convenções de manutenção. O arquivo aponta para o `CLAUDE.md`, sem duplicar as regras.
+- **Mapa dos documentos:** quem chegava ao repositório não sabia qual arquivo responde o quê. O `CONTRIBUINDO.md` ganhou a tabela "Onde está cada documento" e a lista de utilitários completa (faltavam `sdd-adotar`, `sdd-gitflow` e `sdd-listar`), e o `README.md` ganhou a seção "Para quem mantém o plugin".
+
 ## 2.2.2 - 2026-11-29
 
 ### Correções
