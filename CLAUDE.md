@@ -67,6 +67,26 @@ primeiro e depois propague.
 
 Depois de mexer em qualquer manifesto, rode `claude plugin validate .`. O modo `--strict` acusa um único aviso esperado: este `CLAUDE.md` na raiz não é carregado como contexto do plugin. Ele existe para quem mantém o repositório, não para quem instala.
 
+## Versões
+
+Toda alteração deste repositório termina numa versão com tag. Não existe
+"só um ajuste" que fique na `develop` ou entre em `main` sem número. O motivo
+está na [ADR 0018](.agents/adr/0018-toda-alteracao-vira-versao-com-tag.md): a
+instalação do plugin se atualiza pelo `version` do `plugin.json`, e os
+pipelines dos projetos clonam o plugin pela tag.
+
+Ao terminar uma alteração, qualquer que seja o tamanho:
+
+1. A alteração entra na `develop` por uma branch `feat/`, `fix/` ou `chore/`, com merge `--no-ff`.
+2. Abra a `release/X.Y.Z` a partir da `develop`. O número segue o SemVer pelo maior impacto: formato rastreável ou incompatibilidade é maior, skill ou utilitário novo é menor, correção, documentação e CI são patch.
+3. Na release, suba o `version` do `.claude-plugin/plugin.json` e escreva a seção no `CHANGELOG.md`. Cada item diz o que mudou **e por quê** (o problema que existia, quem era afetado).
+4. Rode os testes e o `claude plugin validate .`.
+5. Leve a release a `main` com `--no-ff`, crie a tag **anotada** `vX.Y.Z` com o resumo e o porquê na mensagem, e traga `main` de volta para a `develop`.
+6. Faça o push de `main`, da `develop` e da tag, e publique a release no GitHub com o trecho do changelog.
+
+Os comandos estão em [CONTRIBUINDO.md](CONTRIBUINDO.md#publicando-uma-versão).
+O `plugin.json`, o `CHANGELOG.md` e a tag trazem sempre o mesmo número.
+
 ## Decisões
 
 As decisões de desenho do plugin ficam em [.agents/adr/](.agents/adr/). Ideias

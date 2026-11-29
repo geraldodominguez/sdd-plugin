@@ -455,6 +455,18 @@ Tudo é markdown ou texto, versionado no git, legível sem o plugin. Esse layout
 agente não invente a própria estrutura, e o `/sdd:iniciar --adotar` traz de
 volta o que escapou.
 
+## Para quem mantém o plugin
+
+| Quem | Por onde começar |
+|---|---|
+| Pessoas | [CONTRIBUINDO.md](CONTRIBUINDO.md): estrutura do repositório, testes e como publicar uma versão |
+| Agentes | [CLAUDE.md](CLAUDE.md) (Claude Code) e [AGENTS.md](AGENTS.md) (Codex, Gemini e outros), com as convenções de manutenção |
+| Os dois | as decisões de desenho em [.agents/adr/](.agents/adr/) e o que cada versão mudou, e por quê, no [CHANGELOG](CHANGELOG.md) |
+
+Toda alteração do plugin sai numa versão com tag, porque a instalação se
+atualiza pelo número da versão e os pipelines dos projetos clonam o plugin
+pela tag. Ver a [ADR 0018](.agents/adr/0018-toda-alteracao-vira-versao-com-tag.md).
+
 ## Licença
 
 [MIT](LICENSE). Contribuições: leia o [ESCOPO.md](ESCOPO.md) e o
