@@ -4,6 +4,18 @@ Versionamento [SemVer](https://semver.org/lang/pt-BR/). Mudanças nos formatos
 rastreáveis (linha de tarefa, marca de teste, IDs, fases, chaves de
 configuração) sempre sobem a versão maior.
 
+## 2.2.2 - 2026-11-29
+
+### Correções
+
+- **CI quebrado na `main` por aviso do ShellCheck (SC2034):** o `sdd-listar` tinha uma variável atribuída e nunca lida. Removida.
+- **`.gitignore` expandia glob contra a pasta atual:** `sdd_git_preparar` lia as linhas padrão do `.gitignore` (`.env.*`, `*.tmp.*`) com `for l in $SDD_GITIGNORE_LINHAS`, e o shell expandia cada glob contra os arquivos que já existiam na pasta do projeto antes de gravar o arquivo; quem tinha um `.env.local`, por exemplo, via esse nome de arquivo virar linha do `.gitignore` em vez do padrão `.env.*`. Agora lê para um array com `read -a`, que não expande.
+- **`pasta_specs` sem o padrão em `guarda-edicoes` e `sdd-rastrear`:** os dois liam `sdd_config "$RAIZ" pasta_specs specs` direto, que ignora o layout atual do SDD (`sdd/specs`) quando o projeto não declara `pasta_specs` no `config.yml`. Passam a usar `sdd_pasta_specs`, que já resolve esse padrão.
+- Removido filtro morto em `sdd-gitflow exige_limpo` (não fazia mais sentido depois da mudança de comportamento) e corrigido o comentário da função.
+- Testes novos para os dois casos (`.gitignore` sem expandir glob, `pasta_specs` ausente do config) em `tests/rodar-testes.sh`.
+
+Nenhum formato rastreável mudou.
+
 ## 2.2.1 - 2026-11-03
 
 ### Correções
