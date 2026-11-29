@@ -96,11 +96,11 @@ projetos clonam o plugin pela tag (`SDD_VERSAO`). A decisão completa está na
 
 ### Que número usar
 
-| A alteração | Sobe | De 2.2.1 vai para |
+| A alteração | Sobe | De 2.2.2 vai para |
 |---|---|---|
 | muda um formato rastreável ou quebra quem já usa | maior | 3.0.0 |
 | acrescenta skill, subagent, utilitário ou opção, sem quebrar | menor | 2.3.0 |
-| corrige defeito, ou mexe só em documentação, testes ou CI | patch | 2.2.2 |
+| corrige defeito, ou mexe só em documentação, testes ou CI | patch | 2.2.3 |
 
 ### Passo a passo
 
